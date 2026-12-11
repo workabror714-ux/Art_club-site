@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #050506;
+    --bg-card: rgba(14, 14, 18, 0.72);
+    --accent-crimson: #ff331f;
+    --accent-ember: #ff5a36;
+  }
+
+  html {
+    background-color: #050506;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #050506;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050506;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 51, 31, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 51, 31, 0.65);
+}
+
+/* Glassmorphism surfaces matching the reference aesthetic */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 28, 0.72) 0%,
+    rgba(11, 11, 14, 0.85) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.glass-panel-crimson {
+  background: linear-gradient(
+    160deg,
+    rgba(38, 12, 12, 0.68) 0%,
+    rgba(12, 10, 12, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 51, 31, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 90, 54, 0.18),
+    0 20px 50px rgba(255, 30, 15, 0.12);
+}
+
+.crimson-glow-btn {
+  background: linear-gradient(135deg, #ff4229 0%, #e0220f 100%);
+  box-shadow:
+    0 0 24px rgba(255, 51, 31, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.crimson-glow-btn:hover {
+  box-shadow:
+    0 0 36px rgba(255, 51, 31, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Text gradient matching "On Demand" / accent phrases */
+.text-crimson-gradient {
+  background: linear-gradient(95deg, #ffffff 0%, #ff8b78 45%, #ff331f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-crimson-accent {
+  background: linear-gradient(90deg, #ff5f45 0%, #ff2e1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle grid texture */
+.obsidian-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Infinite horizontal marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle grain overlay */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 3px 3px;
+}
