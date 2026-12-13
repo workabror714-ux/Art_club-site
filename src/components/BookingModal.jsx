@@ -10,8 +10,11 @@ export function BookingModal({ isOpen, onClose, t, defaultTrack }) {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    if (defaultTrack) {
+    if (defaultTrack && t.modal.tracks.includes(defaultTrack)) {
       setTrack(defaultTrack);
+    } else if (defaultTrack) {
+      setTrack(t.modal.tracks[0]);
+      setMessage((prev) => prev || defaultTrack);
     } else {
       setTrack(t.modal.tracks[0]);
     }

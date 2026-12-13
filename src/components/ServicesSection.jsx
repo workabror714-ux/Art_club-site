@@ -6,15 +6,15 @@ export function ServicesSection({ t, onSelectTrack }) {
   const [activeIdx, setActiveIdx] = useState(0);
 
   return (
-    <section id="services" className="relative bg-[#050506] py-12 sm:py-20">
+    <section id="services" className="relative bg-transparent py-12 sm:py-20">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-        {/* Large Rounded Charcoal Container matching bottom of reference image */}
+        {/* Large Rounded Translucent Container */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-b from-[#17171b] via-[#111114] to-[#0a0a0c] p-6 sm:p-12 lg:p-14"
+          className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-b from-[#17171b]/80 via-[#111114]/82 to-[#0a0a0c]/88 p-6 backdrop-blur-xl sm:p-12 lg:p-14"
         >
           {/* Subtle top ambient highlight */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
@@ -88,9 +88,11 @@ export function ServicesSection({ t, onSelectTrack }) {
                         <h3 className="text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-white sm:text-2xl">
                           {service.title}
                         </h3>
-                        <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-                          <span>({service.id})</span>
-                          <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ff331f]" />
+                        <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
+                          <span className="text-[#ff4229]">{service.id}</span>
+                          <span className="text-zinc-600">/</span>
+                          <span>04</span>
+                          <ArrowUpRight className="ml-1 h-4 w-4 text-zinc-500 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ff331f]" />
                         </div>
                       </div>
 

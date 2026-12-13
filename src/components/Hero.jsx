@@ -1,10 +1,10 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Sparkles,
   ArrowDown,
-  Instagram,
+  Globe,
   Send,
-  Palette,
+  Layers,
   ArrowUpRight,
 } from 'lucide-react';
 import {
@@ -16,22 +16,6 @@ import {
 } from './MotionPrimitives';
 
 export function Hero({ t, onOpenBooking }) {
-  // Subtle mouse-driven 3D parallax for the bioluminescent jellyfish
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 55, damping: 20 });
-  const smoothY = useSpring(mouseY, { stiffness: 55, damping: 20 });
-
-  const jellyX = useTransform(smoothX, [-0.5, 0.5], [-18, 18]);
-  const jellyY = useTransform(smoothY, [-0.5, 0.5], [-14, 14]);
-  const jellyRotate = useTransform(smoothX, [-0.5, 0.5], [-2.5, 2.5]);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -40,41 +24,19 @@ export function Hero({ t, onOpenBooking }) {
   return (
     <section
       id="home"
-      onMouseMove={handleMouseMove}
-      className="relative min-h-screen overflow-hidden bg-[#050506] pt-28 pb-16 sm:pt-32 sm:pb-24"
+      className="relative min-h-screen overflow-hidden bg-transparent pt-28 pb-16 sm:pt-32 sm:pb-24"
     >
       {/* Obsidian grid & deep crimson ambient radial glow */}
-      <div className="obsidian-grid pointer-events-none absolute inset-0 opacity-60" />
+      <div className="obsidian-grid pointer-events-none absolute inset-0 opacity-50" />
       <motion.div
-        animate={{ scale: [1, 1.08, 1], opacity: [0.48, 0.65, 0.48] }}
+        animate={{ scale: [1, 1.08, 1], opacity: [0.42, 0.6, 0.42] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         className="pointer-events-none absolute left-1/2 top-[12%] h-[520px] w-[520px] -translate-x-1/2 rounded-full blur-[130px]"
         style={{
           background:
-            'radial-gradient(circle, rgba(255,46,26,0.34) 0%, rgba(160,12,12,0.16) 45%, rgba(5,5,6,0) 75%)',
+            'radial-gradient(circle, rgba(255,46,26,0.28) 0%, rgba(160,12,12,0.14) 45%, rgba(5,5,6,0) 75%)',
         }}
       />
-
-      {/* Living Bioluminescent Jellyfish Centerpiece */}
-      <motion.div
-        style={{ x: jellyX, y: jellyY, rotate: jellyRotate }}
-        className="pointer-events-none absolute left-1/2 top-[6%] z-0 w-[440px] -translate-x-[45%] select-none sm:w-[580px] lg:w-[680px]"
-      >
-        <motion.div
-          animate={{
-            y: [0, -16, 0],
-            scale: [1, 1.028, 1],
-          }}
-          transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative"
-        >
-          <img
-            src="/images/hero-jellyfish.jpg"
-            alt="Bioluminescent Art Club Centerpiece"
-            className="h-auto w-full object-contain opacity-90 mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_48%,transparent_78%)]"
-          />
-        </motion.div>
-      </motion.div>
 
       <FloatingEmbers />
 
@@ -137,7 +99,7 @@ export function Hero({ t, onOpenBooking }) {
               <motion.button
                 whileHover={{ scale: 1.03, backgroundColor: 'rgba(255,255,255,0.1)' }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => scrollToSection('services')}
+                onClick={() => scrollToSection('works')}
                 className="cursor-pointer rounded-full border border-white/15 bg-white/[0.05] px-5 py-2.5 text-xs font-semibold text-zinc-100 backdrop-blur-md transition-colors sm:text-sm"
               >
                 {t.hero.ctaSecondary}
@@ -217,13 +179,15 @@ export function Hero({ t, onOpenBooking }) {
                 className="flex flex-row items-center gap-2.5 sm:flex-col"
               >
                 {[
-                  { Icon: Instagram, label: 'Instagram', href: '#works' },
-                  { Icon: Send, label: 'Telegram', href: '#contact' },
-                  { Icon: Palette, label: 'Portfolio', href: '#works' },
-                ].map(({ Icon, label, href }) => (
+                  { Icon: Send, label: 'Telegram', href: 'https://t.me/artclub_uzb', external: true },
+                  { Icon: Globe, label: 'artclub.uz', href: 'https://www.artclub.uz', external: true },
+                  { Icon: Layers, label: 'Portfolio', href: '#works', external: false },
+                ].map(({ Icon, label, href, external }) => (
                   <motion.a
                     key={label}
                     href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noreferrer' : undefined}
                     aria-label={label}
                     whileHover={{ scale: 1.12, borderColor: 'rgba(255,51,31,0.5)' }}
                     whileTap={{ scale: 0.94 }}
@@ -277,7 +241,7 @@ export function Hero({ t, onOpenBooking }) {
 
                   {/* Mini Partner Marks */}
                   <div className="my-3.5 grid grid-cols-3 gap-2 text-[9px] font-semibold tracking-wider text-zinc-500">
-                    {['LUMA', 'ATELIER', 'KINETIC', 'VORTEX', 'NOIR', 'FORMA'].map((p) => (
+                    {['IMARAT', 'POWER', 'VIVASAM', 'ZEIN', 'TEZ GO', 'SPORT'].map((p) => (
                       <span
                         key={p}
                         className="rounded border border-white/5 bg-white/[0.02] px-1.5 py-1 text-center"

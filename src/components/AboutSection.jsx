@@ -1,20 +1,20 @@
 import { motion } from 'framer-motion';
-import { Star, Quote, ArrowUpRight } from 'lucide-react';
+import { Star, Quote, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { AnimatedCounter, SpotlightCard } from './MotionPrimitives';
 
 const PARTNERS = [
-  'GALERIYA·UZ',
-  'NOIR ATELIER',
-  'LUMA ARTS',
-  'KINETIC LAB',
-  'FORMA STUDIO',
-  'CRIMSON HALL',
-  'BONUM GALLERY',
+  'IMARAT GROUP',
+  'POWERYARN',
+  'VIVASAM',
+  'ZEIN APP',
+  'TEZ GO',
+  'SPORTFOOD',
+  'VAQT BOT',
 ];
 
 export function AboutSection({ t, onOpenBooking }) {
   return (
-    <section id="about" className="relative bg-[#050506] py-20 sm:py-28">
+    <section id="about" className="relative bg-transparent py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         {/* Top Statement Row */}
         <div className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
@@ -81,15 +81,19 @@ export function AboutSection({ t, onOpenBooking }) {
                 </div>
               </div>
 
-              <div className="relative overflow-hidden rounded-2xl border border-white/10">
-                <motion.img
-                  src="/images/studio-red.jpg"
-                  alt="Art Club Crimson Studio"
-                  whileHover={{ scale: 1.04 }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-60 w-full object-cover sm:h-72"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {t.about.benefits.map((b) => (
+                  <div
+                    key={b.title}
+                    className="rounded-2xl border border-white/10 bg-black/45 p-4 transition-colors hover:border-[#ff331f]/35"
+                  >
+                    <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-white">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#ff4229]" />
+                      <span>{b.title}</span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-zinc-400">{b.description}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </SpotlightCard>
@@ -128,14 +132,14 @@ export function AboutSection({ t, onOpenBooking }) {
               </div>
             </SpotlightCard>
 
-            {/* Bottom Testimonial Card */}
+            {/* Bottom Agency Philosophy Card */}
             <SpotlightCard delay={0.3} className="rounded-3xl p-6 sm:p-7">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-zinc-900 sm:h-28 sm:w-28">
+                <div className="flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/50 p-3 sm:h-24 sm:w-28">
                   <img
-                    src="/images/director-portrait.jpg"
+                    src="/artclub-logo.png"
                     alt={t.about.testimonial.author}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-contain"
                   />
                 </div>
 

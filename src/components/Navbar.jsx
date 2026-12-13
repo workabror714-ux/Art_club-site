@@ -59,13 +59,19 @@ export function Navbar({ t, lang, setLang, onOpenBooking }) {
             }}
             className="group flex items-center gap-2.5"
           >
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/70 shadow-[0_0_20px_rgba(255,51,31,0.35)]">
-              <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-tr from-[#ff2e1a] to-[#ff856d] transition-transform duration-300 group-hover:scale-110" />
-              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-white/90" />
+            <img
+              src="/artclub-mark.png"
+              alt="ARTCLUB"
+              className="h-7 w-auto object-contain drop-shadow-[0_0_16px_rgba(255,51,31,0.45)] transition-transform duration-300 group-hover:scale-105 sm:h-8"
+            />
+            <div className="flex flex-col leading-none">
+              <span className="text-base font-bold tracking-tight text-white sm:text-lg">
+                {t.brand}
+              </span>
+              <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-zinc-400">
+                {t.brandSub}
+              </span>
             </div>
-            <span className="text-base font-bold tracking-tight text-white sm:text-lg">
-              {t.brand}
-            </span>
           </a>
 
           {/* Center Floating Glass Nav Pill */}
@@ -143,7 +149,7 @@ export function Navbar({ t, lang, setLang, onOpenBooking }) {
             className="fixed inset-0 z-[60] flex flex-col justify-between bg-[#050506]/95 p-6 backdrop-blur-2xl sm:p-12"
           >
             <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between">
-              <span className="text-lg font-bold tracking-tight text-white">{t.brand}</span>
+              <img src="/artclub-logo.png" alt="ARTCLUB" className="h-11 w-auto object-contain" />
               <button
                 onClick={() => setMenuOpen(false)}
                 className="flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10"
@@ -181,7 +187,7 @@ export function Navbar({ t, lang, setLang, onOpenBooking }) {
                 }}
                 className="crimson-glow-btn cursor-pointer rounded-full px-6 py-3 text-sm font-semibold text-white"
               >
-                {t.hero.rightCardBottom.cta}
+                {t.nav.cta}
               </button>
             </div>
           </motion.div>

@@ -2,11 +2,16 @@ import { useState, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { translations } from './data/content';
 import { CursorGlow } from './components/MotionPrimitives';
+import { Preloader } from './components/Preloader';
+import { ParticleFieldCanvas } from './components/ParticleFieldCanvas';
+import { SwimmingJellyfish } from './components/SwimmingJellyfish';
+import { ScrollHud } from './components/ScrollHud';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
-import { WorksAndPlans } from './components/WorksAndPlans';
+import { EditorialShowcase } from './components/EditorialShowcase';
+import { PortfolioSection } from './components/PortfolioSection';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 
@@ -33,7 +38,11 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#050506] text-white">
+        <Preloader />
+        <ParticleFieldCanvas />
+        <SwimmingJellyfish />
         <CursorGlow />
+        <ScrollHud />
 
         <Navbar
           t={t}
@@ -42,11 +51,12 @@ export function App() {
           onOpenBooking={() => openBooking()}
         />
 
-        <main>
+        <main className="relative z-10">
           <Hero t={t} onOpenBooking={() => openBooking()} />
           <AboutSection t={t} onOpenBooking={() => openBooking()} />
           <ServicesSection t={t} onSelectTrack={(track) => openBooking(track)} />
-          <WorksAndPlans t={t} onOpenBooking={(track) => openBooking(track)} />
+          <EditorialShowcase t={t} />
+          <PortfolioSection t={t} onOpenBooking={(track) => openBooking(track)} />
         </main>
 
         <Footer t={t} onOpenBooking={() => openBooking()} />
